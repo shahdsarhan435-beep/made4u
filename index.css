@@ -1,0 +1,1207 @@
+* {
+    min-height: 0 !important;
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Josefin Sans', sans-serif;
+  transition: all 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+
+}
+body {
+  overflow-x: hidden;
+  background-color: #ffebde;
+}
+
+/* index page */
+
+/* header box code */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: transparent;
+    
+}
+/* logo */
+.logo a img {
+    width: 150px;
+}
+/* navigation bar (لشاشات الكمبيوتر) */
+.desktop-nav { /* تم تغيير .nav إلى .desktop-nav */
+    display: flex;
+    justify-content: center;
+}
+.desktop-nav a{
+    margin-right: 15px;
+    margin-left: 15px;
+    text-decoration: none;
+    color: #251a1e;
+
+}
+.desktop-nav a:hover {
+    text-decoration: underline;
+}
+/* أيقونات Header (لشاشات الكمبيوتر) */
+.icons.desktop-icons a{ 
+  /* تم تغيير .icons إلى .icons.desktop-icons */
+    margin-left: 15px;
+    color: #251a1e;
+    text-decoration: none;
+    cursor: pointer;
+}
+.icons.desktop-icons a:hover {
+    text-decoration: underline;
+}
+.index-page {
+background-image: url('home.jpeg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 100vw;
+    height: 100vh;
+
+}
+
+/* section caption */
+.caption {
+    padding-top: 150px;
+    padding-left: 70px;
+} 
+
+/* search bar  */
+.search-container {
+  position: relative;
+  width: 400px;
+}
+
+.search-bar {
+  width: 100%;
+  max-width: 500px;
+  margin: 30px auto;
+  display: flex;
+  align-items: center;
+  background: #251a1e;
+  padding: 8px;
+  border-radius: 40px;
+  box-shadow: 0 4px 10px #ffebde;
+  border: 2px solid #ffebde;
+  transition: 0.3s;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 12px 18px;
+  border: none;
+  outline: none;
+  border-radius: 40px;
+  font-size: 16px;
+  background: transparent;
+  color: white;
+}
+
+.search-bar input::placeholder {
+  color: #ffebde;
+}
+
+.search-bar button {
+  padding: 10px 22px;
+  background: #ffebde;
+  color: #251a1e;
+  border: none;
+  cursor: pointer;
+  border-radius: 40px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.search-bar button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+
+@media (max-width: 900px) {
+  .search-bar button {
+    padding: 10px 15px;
+  }
+}
+@media (max-width: 480px) {
+  .search-bar {
+    max-width: 90%;
+    padding: 6px;
+  }
+
+  .search-bar input {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .search-bar button {
+    padding: 8px 9px;
+    font-size: 14px;
+  }
+}
+
+.glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 200%;
+  border-radius: 100px;
+  background: radial-gradient(circle, 
+  rgba(255, 255, 255, 0.1), transparent);
+  transition: all 0.5s ease;
+  transform: translate(-50%, -50%) scale(0);
+  z-index: -1;
+}
+
+.search-bar:hover + .glow {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.search-bar:focus-within + .glow {
+  transform: translate(-50%, -50%) scale(1.2);
+  background: radial-gradient(circle, 
+  rgba(255, 255, 255, 0.2), transparent);
+}
+.par {
+    padding-left: 15px;
+    padding-top: 25px;
+    font-size: 25px;
+    width: 400px;
+}
+
+/* collection section */
+.second-section {
+  background-color: #ffebde; /* Restored original background */
+  width: 100%;
+  min-height: auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.second-section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.p-title {
+  font-size: 2rem;
+  color: #251a1e;
+  font-weight: bold;
+}
+
+.cards-frame {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 30px;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-content: start; /* تأكد أن هذه موجودة */
+  grid-auto-rows: min-content; /* هذا سيجعل الصفوف تأخذ أقل مساحة ممكنة */
+}
+/* collection cards */
+.card {
+  border-radius: 20px;
+  padding: 2px; /* Thinner border for elegance */
+  background-image: linear-gradient(135deg, #251a1e, #dba87f); /* Slightly richer gold/brown gradient */
+  box-shadow: 0 8px 20px rgba(37, 26, 30, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(37, 26, 30, 0.3);
+}
+
+.card__content {
+  background: linear-gradient(to bottom, #453b3f, #332b2e); /* Subtle gradient for depth */
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Image Styling */
+.card__content img.a, 
+.card__content .product-img {
+  width: 100%;
+  height: 200px; /* Slightly taller for better visibility */
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  margin-bottom: 12px;
+  transition: transform 0.4s ease;
+}
+
+.card:hover img.a, 
+.card:hover .product-img {
+  transform: scale(1.02);
+}
+
+.product-name {
+  color: #ffebde;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 8px 0;
+  padding: 0 5px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Info Section */
+.info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 0 5px;
+  border-top: 1px solid rgba(255, 235, 222, 0.1); /* Subtle separator */
+  padding-top: 12px;
+}
+
+.price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffebde; /* Use the theme's beige for text to pop against dark bg */
+  letter-spacing: 0.5px;
+}
+
+.add-to-cart {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background-color: rgba(255, 235, 222, 0.1);
+  border: 1px solid rgba(255, 235, 222, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-to-cart i {
+  color: #ffebde;
+  font-size: 0.9rem;
+}
+
+.add-to-cart:hover {
+  background-color: #ffebde;
+  transform: scale(1.1);
+}
+
+.add-to-cart:hover i {
+  color: #251a1e;
+}
+
+/* Details Button */
+.btn-seller {
+  display: block;
+  width: 100%;
+  padding: 10px 0;
+  text-align: center;
+  background: #ffebde; /* Contrast: Light button */
+  color: #251a1e;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  border: 2px solid #ffebde;
+}
+
+.btn-seller:hover {
+  background: transparent;
+  color: #ffebde;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .cards-frame {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+  }
+  
+  .card__content img.a, 
+  .card__content .product-img {
+    height: 150px;
+  }
+}
+
+/* الفلتر */
+.filter-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.filter-btn {
+  background-color: #251a1e;
+  color: #ffebde;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background-color: #ffebde;
+  color: #251a1e;
+  box-shadow: 0 5px 15px rgba(37, 26, 30, 0.3);
+}
+
+/* الصفحات */
+/* في ملف index.css */
+
+.pagination-buttons {
+    display: flex; 
+    justify-content: center;
+    gap: 15px; 
+    margin-top: 10px; /* قلل هذا الرقم جداً للتجربة */
+    margin-bottom: 20px;
+    flex-wrap: nowrap; 
+    overflow-x: auto; 
+    width: 100%;
+    padding: 0 10px;
+}
+
+/* ________________________________________________ */
+/* تطبيق تصميم الفلتر على أزرار ترقيم الصفحات (.page-btn)  */
+/* ________________________________________________ */
+
+.page-btn {
+    /* الخصائص الأساسية المشتركة */
+    flex-shrink: 0; 
+    padding: 10px 18px; /* تم تعديلها لتتناسب مع تصميم .filter-btn */
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 0.9rem; /* للحفاظ على التناسق مع الشاشات الصغيرة */
+
+    /* خصائص التصميم (الألوان، الحدود، انحناء الزوايا) */
+    background-color: #251a1e; /* لون الخلفية الطبيعي (داكن) */
+    color: #ffebde; /* لون الخط الطبيعي (فاتح) */
+    border: none;
+    border-radius: 10px; /* انحناء الزوايا */
+}
+
+.page-btn.active,
+.page-btn:hover {
+  background-color: #ffebde;
+  color: #251a1e;
+  box-shadow: 0 5px 15px rgba(37, 26, 30, 0.3);
+}
+
+
+/* أيقونة قائمة الهامبرغر - مخفية افتراضياً (للشاشات الكبيرة) */
+.menu-toggle {
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: none; /* مخفية بشكل افتراضي */
+    color: #251a1e;
+    z-index: 110;
+    margin-left: 20px; /* مسافة عن حافة الـ header */
+}
+
+/* القائمة الجانبية (Sidebar) */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -280px; /* مخفية خارج الشاشة */
+    width: 280px;
+    height: 100%;
+    background-color: #453b3f;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+    z-index: 1000; /* تأكد أنها فوق كل شيء */
+    transition: right 0.3s ease-in-out;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar.open {
+    right: 0; /* تظهر عند إضافة كلاس open */
+}
+
+.sidebar-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: #ffebde;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.sidebar-title {
+    color: #ffebde;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-nav a, .sidebar-icons a {
+    display: block;
+    padding: 10px 5px;
+    text-decoration: none;
+    color: #ffebde;
+    font-size: 1rem;
+    transition: color 0.2s;
+}
+
+.sidebar-nav a:hover, .sidebar-icons a:hover {
+    color: #ff7f50; 
+}
+.sidebar-icons {
+    margin-top: 10px;
+}
+.sidebar-icons a i {
+    margin-right: 10px;
+}
+
+/* -------------------------------------- */
+/* تحكم في إظهار القائمة حسب حجم الشاشة */
+/* -------------------------------------- */
+
+/* للشاشات أقل من أو تساوي 992px: إخفاء التنقل والعناصر العادية، إظهار أيقونة القائمة */
+@media (max-width: 992px) {
+    .desktop-nav,
+    .desktop-icons {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+
+/* للشاشات الأكبر من 992px: إظهار التنقل والعناصر العادية، إخفاء أيقونة القائمة قاطع */
+@media (min-width: 993px) {
+    .desktop-nav,
+    .desktop-icons {
+        display: flex; /* حسب تصميمك */
+    }
+
+    .menu-toggle {
+        display: none !important;
+    }
+}
+
+/* 1. Large screens to medium screens (max-width: 1200px) */
+@media (max-width: 1200px) {
+    /* Collections Grid: Change from 5 columns to 4 columns */
+    .cards-frame {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 50px;
+    }
+}
+
+/* 2. Medium screens to small screens (max-width: 992px) */
+@media (max-width: 992px) {
+    /* index Page Caption: Adjust padding and search bar width */
+    .caption {
+        padding-top: 100px;
+        padding-left: 30px;
+    }
+    .search-container {
+        width: 100%;
+        max-width: 350px;
+    }
+    .search-input {
+        width: 100%;
+    }
+    .par {
+        width: 100%;
+        max-width: 350px;
+        font-size: 22px;
+        padding-left: 0;
+    }
+
+    /* Collections Grid: Change from 4 columns to 3 columns */
+    .cards-frame {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        width: 95%;
+    }
+    /* Card size adjustment for better fit */
+    .card {
+        width: 100%; 
+        height: auto;
+    }
+    .a {
+        width: 100%;
+        height: auto;
+        max-height: 180px;
+    }
+    .a .product-img {
+      height: 100%;
+    }
+}
+
+/* 3. Small screens (max-width: 768px) */
+@media (max-width: 768px) {
+    /* Collections Grid: Change from 3 columns to 2 columns */
+    .cards-frame {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    .second-section {
+        padding: 20px 0;
+    }
+    .p-title {
+        font-size: 1.75rem;
+    }
+    .filter-buttons {
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    .filter-btn, .page-btn {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+}
+
+/* 4. Extra small screens (max-width: 480px) */
+@media (max-width: 480px) {
+    
+    /* index Page Caption: Center-align and reduce padding */
+    .caption {
+        padding-top: 50px;
+        padding-left: 0;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .search-container {
+        max-width: 90%;
+    }
+    .par {
+        font-size: 18px;
+        text-align: center;
+        max-width: 90%;
+        padding-top: 15px;
+    }
+    
+    /* Collections Grid: Change from 2 columns to 1 column */
+    .cards-frame {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        width: 90%;
+    }
+    /* Maximize card width for single column view */
+    .card {
+        width: 100%;
+        max-width: 300px; 
+        margin: 0 auto;
+    }
+
+    /* Pagination: Allow buttons to wrap if necessary */
+    .pagination {
+        flex-wrap: wrap;
+        padding: 0 10px;
+    }
+}
+
+
+
+
+
+
+/* 1. Large screens to medium (max-width: 1200px) */
+@media (max-width: 1200px) {
+  .cards-frame {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 50px;
+  }
+}
+
+/* 2. Medium to small screens (max-width: 992px) */
+@media (max-width: 992px) {
+  .cards-frame {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      width: 95%;
+  }
+  .card {
+      width: 100%;
+      height: auto;
+  }
+  .a {
+      width: 100%;
+      height: auto;
+      max-height: 180px;
+  }
+  .a .product-img {
+    height: 100%;
+  }
+}
+
+/* 3. Small screens (max-width: 768px) */
+@media (max-width: 768px) {
+  .cards-frame {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+  }
+  .second-section {
+      padding: 20px 0;
+  }
+
+  .p-title {
+      font-size: 1.75rem;
+  }
+  .filter-buttons {
+      gap: 10px;
+      margin-bottom: 20px;
+  }
+  .filter-btn, .page-btn {
+      padding: 8px 15px;
+      font-size: 0.9rem;
+  }
+  .sidebar {
+    width: 200px;
+  }
+}
+
+/* 4. شاشة الموبايل صغيرة (max-width: 480px) */
+/* هنا التعديلات المطلوبة لتصغير حجم الكارت والصورة و جعل الكروت تظهر عمودين */
+@media (max-width: 480px) {
+  .cards-frame {
+      grid-template-columns: repeat(2, 1fr); /* عمودين */
+      gap: 20px; /* تقليل المسافة بين الكروت */
+      width: 90%;
+  }
+  .card {
+      width: 100%;
+      max-width: 180px; /* تصغير عرض الكارت */
+      height: auto; /* ارتفاع ديناميكي */
+      margin: 0 auto;
+      padding: 8px;
+  }
+  .card__content {
+      padding: 8px;
+      height: auto;
+  }
+  .a {
+      width: 100%;
+      height: auto;
+      max-height: 140px; /* تصغير ارتفاع الصورة */
+      display: block;
+      margin-bottom: 8px;
+  }
+  .a .product-img {
+      width: 100%;
+      height: 140px;
+      object-fit: contain; /* لتجنب تغطية العناصر */
+      border-radius: 12px;
+      margin-top: 0;
+  }
+  .info {
+      font-size: 0.9rem;
+      margin-top: 5px;
+      width: 100%;
+      justify-content: space-between;
+      padding: 0 5px;
+  }
+  .cart-icon {
+      font-size: 1rem; /* تصغير الأيقونة */
+  }
+  .btn-seller {
+      padding: 6px 10px;
+      font-size: 0.9rem;
+      width: 100%;
+      margin-bottom: 8px;
+  }
+
+  .pagination-buttons {
+        /* تقليل المسافة بين الأزرار للسماح بظهور المزيد منها */
+        gap: 8px; 
+        /* تقليل الحشو حول الحاوية */
+        padding: 0 5px; 
+    }
+
+    .page-btn {
+        /* تقليل التباعد الداخلي للزر (عرض الزر) */
+        padding: 6px 10px; 
+        /* تصغير حجم الخط داخل الزر */
+        font-size: 0.75rem; 
+        /* تقليل انحناء الزوايا قليلاً إذا لزم الأمر */
+        border-radius: 8px; 
+    }
+    
+    /* إذا كنت تستخدم تنسيق .filter-btn في الموبايل أيضًا، فقم بتعديله بنفس الطريقة */
+    .filter-btn {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+        border-radius: 8px;
+    }
+}
+
+
+.section-divider {
+    width: 80%;
+    max-width: 1000px;
+    height: 2px;
+    background-color: #251a1e;
+    margin: 15px auto;
+    opacity: 0.2;
+}
+
+
+/* FAQ SECTION */
+.faq-section {
+    padding: 70px 20px;
+    background: #ffebde; /* درجة ناعمة مناسبة للموقع */
+    border-radius: 10px;
+}
+
+.faq-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #222;
+}
+
+.faq-search {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 25px;
+}
+
+
+.faq-intro {
+    text-align: center;
+    max-width: 700px;
+    margin: 10px auto 30px;
+    color: #555;
+    font-size: 16px;
+}
+
+/* -------------------------------------- */
+/* التنسيق الجديد للتحكم في ارتفاع الأسئلة (Read More) */
+/* -------------------------------------- */
+.faq-content-wrapper {
+    max-width: 900px;
+    margin: auto;
+    position: relative; /* لتموضع زر 'Read More' */
+    overflow: hidden; /* لإخفاء الأسئلة الزائدة */
+    /* ارتفاع افتراضي لسطح المكتب - تقريباً 3 أسئلة */
+    max-height: 550px; 
+    transition: max-height 0.7s ease-in-out;
+}
+
+/* حالة التوسع (يتم تفعيلها بواسطة JavaScript) */
+.faq-content-wrapper.expanded {
+    max-height: 3000px; /* قيمة كبيرة بما يكفي لاستيعاب كل المحتوى */
+}
+
+/* زر Read More */
+.read-more-btn {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #251a1e;
+    color: #ffebde;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(37, 26, 30, 0.5);
+    z-index: 10;
+    width: 90px;
+    height: 50px;
+    font-size: 12px;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.read-more-btn:hover {
+    background: #453b3f;
+}
+
+/* التدرج (Fade effect) فوق زر Read More لإخفاء قص حاد للأسئلة */
+.faq-content-wrapper:not(.expanded)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px; /* ارتفاع التدرج */
+    background: linear-gradient(to top, #ffebde,
+     rgba(255, 235, 222, 0)); /* لون الخلفية #ffebde */
+    pointer-events: none; 
+    z-index: 9;
+}
+
+.faq-questions {
+    /* تم إزالة max-width و margin: auto; لأنه تم نقلها إلى .faq-content-wrapper */
+    margin: 0;
+    max-width: none;
+}
+/* -------------------------------------- */
+
+.faq-q {
+    margin-bottom: 25px;
+    background: #fff;
+    padding: 18px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.faq-q h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: #333;
+}
+
+.faq-q p {
+    margin: 0;
+    color: #555;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px){
+    
+    /* Media Queries لضبط الارتفاع حسب حجم الشاشة */
+    .faq-content-wrapper {
+        max-height: 400px; /* تابلت/موبايل كبير (تقريباً 3-4 أسئلة) */
+    }
+}
+@media (max-width: 480px) {
+    .faq-content-wrapper {
+        max-height: 450px; /* موبايل صغير */
+    }
+    .read-more-btn {
+        padding: 10px 20px;
+        width: 90%;
+        font-size: 0.9rem;
+    }
+}
+
+
+
+/* services section  */
+
+.services {
+  padding: 60px 20px;
+  text-align: center;
+  width: 100%; 
+  height: auto; 
+  min-height: fit-content; 
+}
+.section-title {
+  font-size: 32px;
+  margin-bottom: 40px;
+  font-weight: bold;
+  color: #333;
+}
+
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.service-card {
+  background: #453b3f;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  padding-bottom: 20px;
+  overflow: hidden;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.service-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.service-card h3 {
+  margin: 20px 0 10px;
+  font-size: 20px;
+  color: white;
+}
+
+.service-card p {
+  padding: 0 15px;
+  color: white;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.service-card p a {
+  color: white;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+
+
+/* why choose  */
+.why-choose {
+  padding: 70px 20px;
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  width: 100%;
+  min-height: 60vh;
+}
+
+.why-content {
+  flex: 1;
+  min-width: 300px;
+}
+
+.why-content h2 {
+  font-size: 32px;
+  margin-bottom: 25px;
+  color: #333;
+  font-weight: bold;
+}
+
+.why-list {
+  list-style: none;
+  padding: 0;
+  line-height: 2.2;
+}
+
+.why-list li {
+  font-size: 17px;
+  color: #444;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon {
+  color: #fff;
+  font-size: 14px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background-color: #453b3f;
+}
+
+.why-image {
+  flex: 1;
+  min-width: 300px;
+  text-align: center;
+}
+
+.why-image img {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 12px;
+  height: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .why-choose {
+    text-align: center;
+  }
+  .why-list li {
+    justify-content: center;
+  }
+}
+
+
+footer {
+  width: auto;
+  height: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffebde;
+}
+.left-items {
+  display: block;
+  margin-left: 60px;
+}
+.left-items-one {
+  display: grid;
+  margin-top: 50px;
+}
+.left-items-one a {
+  color: black;
+  text-decoration: none;
+  padding-bottom: 12px;
+}
+.left-items-one a:hover {
+  text-decoration: underline;
+}
+.left-items-two p {
+  margin-top: 85px;
+  font-size: 10px;
+}
+.right-items {
+  margin-right: 60px;
+}
+.right-items p {
+  margin-bottom: 19px;
+}
+.social-media {
+  margin-top: 25px;
+}
+.social-media a {
+  margin-right: 15px;
+}
+
+.input {
+  min-height: 40px;
+  max-width: 250px;
+  padding: 0 1rem;
+  color: black;
+  font-size: 15px;
+  border: 1px solid #251a1e;
+  border-radius: 6px 0 0 6px;
+  background-color: transparent;
+}
+
+.button--submit {
+  min-height: 40px;
+  padding: .5em 1em;
+  border: none;
+  border-radius: 0 6px 6px 0;
+  background-color: #251a1e;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color .3s ease-in-out;
+}
+
+
+
+.input:focus, .input:focus-visible {
+  border-color: #251a1e;
+  outline: none;
+}
+
+
+
+@media (max-width: 767px) {
+  footer {
+      flex-direction: column; /* تحويل التخطيط إلى عمودي */
+      align-items: center; /* توسيط العناصر */
+      padding: 40px 20px; /* زيادة التباعد الرأسي وتقليل الأفقي */
+  }
+
+  .left-items {
+      margin: -37px; /* إزالة الهامش الأيسر */
+      padding-bottom: 30px; /* إضافة مسافة تفصل عن الجزء الأيمن */
+      text-align: center;
+      width: 100%;
+  }
+
+  .left-items-one {
+      display: flex; /* تحويل الروابط إلى صف أفقي */
+      flex-wrap: wrap; /* السماح بالالتفاف */
+      justify-content: center; /* توسيط الروابط */
+      margin-top: 20px;
+      gap: 10px 20px; /* تباعد بين الروابط */
+  }
+  
+  .left-items-one a {
+      padding-bottom: 0;
+      font-size: 12px;
+  }
+
+  .left-items-two p {
+      margin-top: 30px; /* تقليل الهامش العلوي */
+      text-align: center;
+      font-size: 9px;
+  }
+
+  .right-items {
+      margin: 0; /* إزالة الهامش الأيمن */
+      padding-top: 30px;
+      text-align: center;
+      width: 100%;
+      max-width: 350px; /* تحديد أقصى عرض لـ right-items في الجوال */
+  }
+
+  .right-items p {
+      text-align: center;
+  }
+  
+  .input-container {
+      justify-content: center; /* توسيط حقل الإدخال والزر */
+  }
+
+  .input, .button--submit {
+      font-size: 14px;
+  }
+
+  .social-media {
+      margin-top: 20px;
+      justify-content: center; /* توسيط أيقونات السوشيال ميديا */
+  }
+}
+
+/* شاشات صغيرة جدًا (أقل من 400px) */
+@media (max-width: 400px) {
+  .input-container {
+      flex-direction: column; /* وضع الإدخال والزر فوق بعض */
+      gap: 10px;
+      align-items: center;
+  }
+  .input {
+      max-width: 220px; /* الإدخال يأخذ عرض الأب */
+      border-radius: 6px; /* جعل الحواف مستديرة بالكامل */
+  }
+  .button--submit {
+      width: 65px;
+      max-width: 250px; /* تحديد عرض مناسب للزر */
+      border-radius: 6px; /* جعل الحواف مستديرة بالكامل */
+  }
+
+}
